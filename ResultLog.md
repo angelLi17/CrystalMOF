@@ -1,5 +1,5 @@
 ### 12/27/2026
-results of trial run and comparing test run of relaxation with bfgs on Mg-MOF-74 to fairchem tutorial:
+results of trial run and comparing test run of relaxation with bfgs on WOBHEB with water to fairchem tutorial:
 
 E_ads    = -0.533 eV   (tutorial: -0.542)
 E_int    = -0.853 eV   (tutorial: -0.830)
