@@ -26,10 +26,12 @@ Which small change to a real MOF makes it better at choosing CO2 over water for 
 ##### Controls (2 MOFs)
 2 well-known MOFs act as a control to validate that our h2o and co2 calculation works (followed parts of the fairchem tutorial) and used the flexible geometry relaxation algorithm with BFGS. Both are MOFs UMA was trained on, so they don't evaluate the model.
 
-| MOF | Gas | Method | Reference (eV) | Observed (eV) |
-| :--- | :---: | :---: | ---: | ---: |
-| WOBHEB (defective) | H2O | Flexible, BFGS | -0.545 | -0.533 |
-| OPAGIX (Mg-MOF-74) | CO2 | Rigid, single point | -0.473 | -0.482 |
+| MOF | Gas | Method | Observed (eV) | Tutorial, UMA (eV) | Independent reference (eV) |
+| :--- | :---: | :---: | ---: | ---: | ---: |
+| WOBHEB (defective) | H2O | Flexible, BFGS | -0.533 | -0.541 | -0.699 (DFT) |
+| OPAGIX (Mg-MOF-74) | CO2 | Rigid, single point | -0.482 | -0.482 | about -0.40 (earlier studies) |
+
+Matching the tutorial shows the code is set up correctly. It does not test UMA's accuracy.
 
 ##### Validation (3 MOFs)
 Published in 2024 or later, so not in UMA's MOF training data, which was built from a 2019 database. These MOFs were chosen because there were studies that provided a reference H2O and CO2 adsorption energy, and so these MOFs are used to validate the UMA model.
