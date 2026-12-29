@@ -45,7 +45,7 @@ Published in 2024 or later, so not in UMA's MOF training data, which was built f
 Experimental heats include temperature effects, so CALF-20-Cl should match less closely.
 
 ##### Candidates (5 MOFs)
-Co-Hbic-dia is a real MOF published in 2020 (DOI 10.1039/D0CE00979B). The other four are computer-made variants with one change each. All were relaxed with MACE, then again with UMA before screening. No published CO2 or H2O adsorption energies were found for Co-Hbic-dia (question: what will it be compared to then the new mof results). These novel MOF structures are variants and experimented upon with the hopes of improving MOFs for DAC.
+Co-Hbic-dia is a real MOF published in 2020 (DOI 10.1039/D0CE00979B). The other four are computer-made variants with one change each. All were relaxed with MACE, then again with UMA before screening. No published CO2 or H2O adsorption energies were found for Co-Hbic-dia, so we run UMA on all 5 including Co-Hbic-dia so we have a baseline to compare the variations to.
 
 | MOF | Change | Atoms | Volume vs X-ray | Pore opening (Å) | Estimated CO2 (eV) | Estimated H2O (eV) | Estimated CO2 preference* | This work CO2 (eV) | This work H2O (eV) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
