@@ -3,18 +3,23 @@ results of control run and comparing test run of relaxation with bfgs and UMA (u
 
 **WOBHEB (defective) + H2O, flexible, BFGS**
 
-| | Observed (eV) | Reference (eV) |
+| | Observed (eV) | Tutorial, UMA (eV) |
 | :--- | ---: | ---: |
-| E_ads | -0.533 | -0.542 |
-| E_int | -0.853 | -0.830 |
-| E_deform | 0.320 | 0.287 |
+| E_ads | -0.533 | -0.541 |
+| E_int | -0.853 | -0.855 |
+| E_deform | 0.320 | 0.314 |
+
+DFT reference for E_ads: -0.699 eV
+
 Framework returned to original shape: True
 
 **OPAGIX (Mg-MOF-74) + CO2, rigid, single point**
 
-| | Observed (eV) | Reference (eV) |
+| | Observed (eV) | Tutorial, UMA (eV) |
 | :--- | ---: | ---: |
-| E_ads | -0.482 | -0.473 |
+| E_ads | -0.482 | -0.482 |
+
+Earlier studies: about -0.40 eV
 
 ### 12/28/2026
 **Quick test: CALF-20-Cl with UMA**
