@@ -1,7 +1,7 @@
 # CrystalMOF
 
 
-predicting absorption energies of different molecular organic frameworks for direct air capture (DAC) of carbon
+predicting adsorption energies of different molecular organic frameworks for direct air capture (DAC) of carbon
 
 
 [<img alt="Rotating 3D model of Co-Hbic-NH2" src="assets/Co-Hbic-NH2.gif" width=350px>](https://3Dmol.org/viewer.html?url=https://raw.githubusercontent.com/angelLi17/CrystalMOF/main/mofs/Co-Hbic-NH2_relaxed.cif&type=cif&style=stick;sphere:scale~0.25)
@@ -15,7 +15,7 @@ inspired by FAIR Chemistry lab's research, reproducing and experimenting on top 
 
 ### Research Question
 Which small change to a real MOF makes it better at choosing CO2 over water for direct air capture (DAC)? 
---> We calculate 10 MOF structures' CO2 and H2O absorption energy to analyze the structures' efficacy for direct air capture (DAC) of carbon. As a prior step, we evaluate the accuracy of Meta FairChem's UMA mlip on the results obtained by DFT.
+--> We calculate 10 MOF structures' CO2 and H2O adsorption energy to analyze the structures' efficacy for direct air capture (DAC) of carbon. As a prior step, we evaluate the accuracy of Meta FairChem's UMA mlip on the results obtained by DFT.
 
 ### Conventions
 - Energies are in eV. More negative means stronger binding. 1 eV = 96.485 kJ/mol.
@@ -32,13 +32,13 @@ Which small change to a real MOF makes it better at choosing CO2 over water for 
 | OPAGIX (Mg-MOF-74) | CO2 | Rigid, single point | -0.473 | -0.482 |
 
 ##### Validation (3 MOFs)
-Published in 2024 or later, so not in UMA's MOF training data, which was built from a 2019 database. These MOFs were chosen because there were studies that provided a reference H2O and CO2 absorption energy, and so these MOFs are used to validate the UMA model.
+Published in 2024 or later, so not in UMA's MOF training data, which was built from a 2019 database. These MOFs were chosen because there were studies that provided a reference H2O and CO2 adsorption energy, and so these MOFs are used to validate the UMA model.
 
 | MOF | Reference type | Reference CO2 (eV) | Reference H2O (eV) | Observed CO2 (eV) | Observed H2O (eV) |
 | :--- | :--- | ---: | ---: | ---: | ---: |
-| Al-TCPB(OH) | DFT | -0.494 | -0.589 | TBD | TBD |
-| Al-TCPB(NH2) | DFT | -0.434 | -0.416 | TBD | TBD |
-| CALF-20-Cl | Experimental heat | -0.497 | -0.601 | TBD | TBD |
+| Al-TCPB(OH) | DFT | -0.494 | -0.589 | -0.287 | -0.380 |
+| Al-TCPB(NH2) | DFT | -0.434 | -0.416 | -0.351 | -0.270 |
+| CALF-20-Cl | Experimental heat | -0.497 | -0.601 | -0.464 | -0.528 |
 
 Experimental heats include temperature effects, so CALF-20-Cl should match less closely.
 
@@ -47,11 +47,11 @@ Co-Hbic-dia is a real MOF published in 2020 (DOI 10.1039/D0CE00979B). The other 
 
 | MOF | Change | Atoms | Volume vs X-ray | Pore opening (Å) | Estimated CO2 (eV) | Estimated H2O (eV) | Estimated CO2 preference* | This work CO2 (eV) | This work H2O (eV) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Co-Hbic | None (baseline) | 140 | -7% | 3.0 | -0.44 | -0.30 | 120 | TBD | TBD |
-| Co-Hbic-NH2 | H → NH2 | 156 | -3% | 2.9 | -0.44 | -0.24 | 379 | TBD | TBD |
-| Co-Hbic-F | H → F | 140 | -10% | 2.3 | -0.44 | -0.33 | 43 | TBD | TBD |
-| Co-Hbic-CH3 | H → CH3 | 164 | -5% | 1.7 | -0.45 | -0.35 | 19 | TBD | TBD |
-| Zn-Hbic | Co → Zn | 140 | -10% | 2.4 | -0.40 | -0.41 | 1 | TBD | TBD |
+| Co-Hbic | None (baseline) | 140 | -7% | 3.0 | -0.44 | -0.30 | 120 | -0.372 | -0.235 |
+| Co-Hbic-NH2 | H → NH2 | 156 | -3% | 2.9 | -0.44 | -0.24 | 379 | -0.378 | -0.270 |
+| Co-Hbic-F | H → F | 140 | -10% | 2.3 | -0.44 | -0.33 | 43 | -0.427 | -0.291 |
+| Co-Hbic-CH3 | H → CH3 | 164 | -5% | 1.7 | -0.45 | -0.35 | 19 | -0.369 | -0.313 |
+| Zn-Hbic | Co → Zn | 140 | -10% | 2.4 | -0.40 | -0.41 | 1 | -0.302 | -0.295 |
 
 *How strongly the MOF favors CO2 over water at very low pressure. The estimates are heats of adsorption at 298 K from a simpler force-field simulation, not UMA.
 
