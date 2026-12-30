@@ -109,9 +109,10 @@ UMA predicted the preferred gas correctly in all three validation MOFs, but it u
 - MACE shrank the cells by 3 to 10%, which may affect the energies.
 - Each calculation has one gas molecule at a time. It does not include humidity, or CO2 and water competing for the same spot.
 - The four variants are computer models and have not been shown to be possible to make.
-
-### Limits
 - The MOF is held rigid during screening.
 - Differences under about 0.1 eV are too small to be sure of.
 - The four variants have not been shown to be possible to make.
 - UMA underestimated binding in all 3 validation MOFs. MACE shrank the cells by 3 to 10%, which may affect the energies.
+
+### Future Changes
+- Test purposeful variations of MOFs that are likely to improve DAC instead of trying isolated changes.
