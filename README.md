@@ -59,7 +59,9 @@ Co-Hbic-dia is a real MOF published in 2020 (DOI 10.1039/D0CE00979B). The other 
 
 ### Results
 
-##### How accurate is UMA?
+![Graph of h2o and co2 absorption energies for the 8 mofs](results/mofs_graph_rerun.png)
+
+##### UMA Validation: Accuracy of UMA
 
 | MOF | CO2 error (eV) | H2O error (eV) | Preference, UMA (eV) | Preference, reference (eV) |
 | :--- | ---: | ---: | ---: | ---: |
@@ -76,7 +78,7 @@ Error = UMA minus reference. Positive means UMA bound the gas too weakly. Prefer
 
 UMA is therefore more useful here for comparing similar MOFs than for predicting exact energies.
 
-##### Did any change improve Co-Hbic?
+##### MOF Improvement for DAC: Co-Hbic Variants Performance
 
 | MOF | Preference (eV) | CO2 binding vs baseline | H2O binding vs baseline |
 | :--- | ---: | :--- | :--- |
@@ -113,5 +115,3 @@ UMA predicted the preferred gas correctly in all three validation MOFs, but it u
 - Differences under about 0.1 eV are too small to be sure of.
 - The four variants have not been shown to be possible to make.
 - UMA underestimated binding in all 3 validation MOFs. MACE shrank the cells by 3 to 10%, which may affect the energies.
-
-[Graph of h2o and co2 absorption energies for the 8 mofs](assets/mofs_graph_rerun.png)
