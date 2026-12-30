@@ -66,3 +66,38 @@ More negative preference = favors CO2 over water.
 - Replacing Co with Zn removed almost all of the preference.
 - UMA underestimated binding in all 3 validation MOFs (average error 0.125 eV), but its error in preference was smaller (0.035 eV).
 - Apart from Zn-Hbic, differences in preference from the baseline are under 0.1 eV, so that ranking is uncertain.
+
+### 12/30 Results (rerun 3 MOFs)
+
+### 12/30/2026
+**Rerun: Co-Hbic, Co-Hbic-F and Co-Hbic-NH2**
+
+These three were within 0.03 eV of each other in the first run, so they were rerun with 2 new random seeds (20 placements each, 60 per gas in total) to check for missed binding spots.
+
+| MOF | Gas | Seed 0 (eV) | Seed 1 (eV) | Seed 2 (eV) | Lowest (eV) | Range (eV) |
+| :--- | :---: | ---: | ---: | ---: | ---: | ---: |
+| Co-Hbic | CO2 | -0.372 | -0.387 | -0.385 | -0.387 | 0.015 |
+| Co-Hbic | H2O | -0.235 | -0.259 | -0.278 | -0.278 | 0.043 |
+| Co-Hbic-F | CO2 | -0.427 | -0.421 | -0.428 | -0.428 | 0.007 |
+| Co-Hbic-F | H2O | -0.291 | -0.317 | -0.322 | -0.322 | 0.031 |
+| Co-Hbic-NH2 | CO2 | -0.378 | -0.375 | -0.376 | -0.378 | 0.003 |
+| Co-Hbic-NH2 | H2O | -0.270 | -0.286 | -0.270 | -0.286 | 0.016 |
+
+**Final results (lowest energy from all runs)**
+
+| MOF | CO2 (eV) | H2O (eV) | Preference, CO2 - H2O (eV) | Placements per gas |
+| :--- | ---: | ---: | ---: | ---: |
+| Co-Hbic (baseline) | -0.387 | -0.278 | -0.109 | 60 |
+| Co-Hbic-F | -0.428 | -0.322 | -0.106 | 60 |
+| Co-Hbic-NH2 | -0.378 | -0.286 | -0.092 | 60 |
+| Al-TCPB(NH2) | -0.351 | -0.270 | -0.081 | 20 |
+| Co-Hbic-CH3 | -0.369 | -0.313 | -0.056 | 20 |
+| Zn-Hbic | -0.302 | -0.295 | -0.008 | 20 |
+| CALF-20-Cl | -0.464 | -0.528 | +0.065 | 20 |
+| Al-TCPB(OH) | -0.287 | -0.380 | +0.093 | 20 |
+
+**Observations**
+- CO2 energies were consistent across seeds (within 0.015 eV).
+- Water energies varied more (up to 0.043 eV), so 20 placements can miss the best water spot.
+- Co-Hbic's preference dropped from -0.137 to -0.109 eV because a stronger water spot was found.
+- The order did not change: Co-Hbic and Co-Hbic-F are tied, with Co-Hbic-NH2 close behind.
