@@ -55,6 +55,28 @@ Co-Hbic-dia is a real MOF published in 2020 (DOI 10.1039/D0CE00979B). The other 
 
 *How strongly the MOF favors CO2 over water at very low pressure. The estimates are heats of adsorption at 298 K from a simpler force-field simulation, not UMA.
 
+### Methods
+All calculations use UMA (`uma-s-1p2p1`, `odac` task) through fairchem's `FAIRChemCalculator`, with BFGS from ASE for every relaxation. The code is in `mof.ipynb`.
+
+**Adsorption energy**
+
+E_ads = E(MOF + gas) − E(MOF) − E(gas)
+
+Each term is the energy of a relaxed structure. A negative E_ads means the gas is held by the MOF.
+
+**Screening (validation and candidate MOFs)**
+1. **Relax the empty MOF.** Atoms move, the cell stays fixed (fmax 0.05 eV/Å, up to 1000 steps). The relaxed copy is saved in `results/relaxed_mofs/` and reused. Its energy is E(MOF).
+2. **Relax the gas alone.** One CO2 or H2O molecule is relaxed by itself (fmax 0.05 eV/Å, up to 300 steps). Its energy is E(gas).
+3. **Place the gas at random, 20 times.** Each placement has a random orientation and a random spot in the cell, at least 2.0 Å from every MOF atom (2.0 Å because these pores are narrow). The random seed is 0, so the placements can be repeated.
+4. **Relax each placement with the MOF frozen.** Only the gas atoms move (fmax 0.05 eV/Å, up to 300 steps).
+5. **Keep the lowest.** E(MOF + gas) is the lowest energy of the 20 placements. That structure is saved in `results/best_structures/` so the binding site can be inspected.
+
+Each row of `results/screen_results.csv` also records how many of the 20 relaxations converged, the gap between the best and worst placement (`trial_spread_eV`), and the closest gas–framework contact.
+
+**Controls**
+- **WOBHEB + H2O (flexible):** the MOF is allowed to move. E_ads is split into E_int (gas–framework interaction) and E_deform (energy to bend the framework), following the fairchem tutorial.
+- **OPAGIX + CO2 (rigid):** single-point energies of the tutorial's structures, with no relaxation.
+
 ### Limits
 - The MOF is held rigid during screening.
 - Differences under about 0.1 eV are too small to be sure of.
