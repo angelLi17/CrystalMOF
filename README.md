@@ -88,6 +88,8 @@ Co-Hbic-dia is a real MOF published in 2020 (DOI 10.1039/D0CE00979B). The other 
 
 *How strongly the MOF favors CO2 over water at very low pressure, as a ratio (see Conventions). The estimated energies and preferences are from a simpler force-field simulation at 298 K, not UMA. The estimated preference was not computed with the formula in Conventions, so compare its ranking, not its exact values, with this work's.
 
+**Note on Co-Hbic-F:** in every candidate, each metal is bonded to 2 N and 2 O at about 2.0 Å, with a fifth O farther away (2.24 Å in the baseline, 2.27–2.29 Å in the NH2 and CH3 variants). In Co-Hbic-F the relaxation pulled that O in to 2.16 Å, close enough to count as a fifth bond. Its metal site therefore differs from the baseline in shape as well as in the fluorine, and either could cause its stronger CO2 binding.
+
 ### Methods
 All calculations use UMA (`uma-s-1p2p1`, `odac` task) through fairchem's `FAIRChemCalculator`, with BFGS from ASE for every relaxation. The code is in `mof.ipynb`.
 
@@ -150,4 +152,5 @@ The cells above "Core Experiment Setup and Run" are practice exercises from the 
 - Only one gas molecule is placed per cell, so the results describe very low loading, not a MOF filling up with gas.
 - CO2 and water are never placed together, so the screen does not show them competing for the same site. In humid air, water could block sites that CO2 would use.
 - Adsorption energies are at 0 K with no temperature effects. The CO2 preference leaves out entropy, so it is a rough estimate of how the MOF behaves at room temperature.
+- In Co-Hbic-F each Co gained a fifth bond (an O at 2.16 Å) during relaxation, so its results cannot be credited to the fluorine alone.
 - The candidate structures were relaxed with MACE but screened with UMA, two different models. UMA relaxes the atoms again, but the cell size still comes from MACE.
