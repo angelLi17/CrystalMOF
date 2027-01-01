@@ -28,7 +28,9 @@ First run of the full screening workflow on a validation MOF. This was a check t
 | Gas | This work (eV) | Measured heat (eV) | Difference (eV) | Converged | Closest contact | Minutes |
 | :--- | ---: | ---: | ---: | :---: | :--- | ---: |
 | CO2 | -0.463 | -0.497 | +0.034 | 2/2 | O-H, 2.35 Å | 0.2 |
-| H2O | -0.519 | -0.601 | +0.082 | 2/2 | H-O, 2.01 Å | 0.3 |
+| H2O | -0.520 | -0.601 | +0.081 | 2/2 | H-O, 2.00 Å | 0.5 |
+
+Values are from the saved notebook output. The cell was rerun later that day; the first run gave H2O -0.519 eV (2.01 Å, 0.3 min), which is within normal GPU run-to-run noise.
 
 **Observations**
 - Both gases bind (negative energies), and all relaxations converged.
