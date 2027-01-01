@@ -20,6 +20,11 @@ Which small change to a real MOF makes it better at choosing CO2 over water for 
 ### Conventions
 - Energies are in eV. More negative means stronger binding. 1 eV = 96.485 kJ/mol.
 - calculated with UMA (`uma-s-1p2p1`, `odac` task).
+- **CO2 preference** is a ratio: how many times more the MOF favors CO2 than water at very low pressure, estimated from the two adsorption energies at 298 K:
+
+  CO2 preference = exp(−(E_CO2 − E_H2O) / kT), with kT = 0.0257 eV
+
+  Above 1 means the MOF favors CO2, below 1 means it favors water, and 1 means no preference. Because the ratio grows exponentially, every 0.1 eV difference in E_CO2 − E_H2O changes it by a factor of about 50. It uses energies only and leaves out temperature effects such as entropy.
 
 ### Dataset
 
@@ -42,18 +47,46 @@ Published in 2024 or later, so not in UMA's MOF training data, which was built f
 
 Experimental heats include temperature effects, so CALF-20-Cl should match less closely.
 
+**Reference sources**
+- **Al-TCPB(OH) and Al-TCPB(NH2):** Gładysiak et al., *JACS Au* 2024, 4, 4527, DOI [10.1021/jacsau.4c00923](https://doi.org/10.1021/jacsau.4c00923). Table 4 of the paper gives DFT binding energies in kJ/mol at three sites (pores I–III) in each MOF. The reference used here is the strongest site for each gas, converted to eV:
+
+  | MOF | CO2 (kJ/mol) | CO2 site | H2O (kJ/mol) | H2O site |
+  | :--- | ---: | :---: | ---: | :---: |
+  | Al-TCPB(OH) | −47.66 | pore I | −56.82 | pore III |
+  | Al-TCPB(NH2) | −41.85 | pore I | −40.18 | pore I |
+
+  **DFT method** (from the paper's Supporting Information): CP2K, PBE functional with Grimme's DFT-D3 dispersion correction, Goedecker-Teter-Hutter pseudopotentials, double-zeta basis sets with polarization functions and a 400 eV plane-wave cutoff. The full periodic MOF was relaxed with BFGS, and the gas sites were then found in the relaxed framework.
+- **CALF-20-Cl:** measured heat of adsorption, not DFT.
+
+**Validation analysis**
+
+| MOF | CO2 error (eV) | H2O error (eV) | Reference CO2 preference | This work CO2 preference |
+| :--- | ---: | ---: | ---: | ---: |
+| Al-TCPB(OH) | 0.207 | 0.209 | 0.025 | 0.027 |
+| Al-TCPB(NH2) | 0.083 | 0.146 | 2.0 | 24 |
+| CALF-20-Cl | 0.033 | 0.073 | 0.017 | 0.081 |
+
+Error = this work minus reference.
+
+- UMA binds both gases more weakly than the reference in all 3 MOFs. The average error is 0.125 eV.
+- Within each MOF the CO2 and H2O errors point the same way, so they mostly cancel in the preference. The average error in E_CO2 − E_H2O is 0.035 eV, which is a factor of about 4 in the CO2 preference.
+- UMA picks the right favored gas in all 3 MOFs: water for Al-TCPB(OH) and CALF-20-Cl, CO2 for Al-TCPB(NH2).
+- Al-TCPB(OH) has the largest energy errors (about 0.21 eV) but an almost exact preference.
+- Al-TCPB(NH2) has the largest preference error. UMA overstates its CO2 preference about 12 times.
+- So UMA is more reliable for comparing CO2 preference between MOFs than for absolute adsorption energies. That is the comparison the candidate screen depends on.
+
 ##### Candidates (5 MOFs)
 Co-Hbic-dia is a real MOF published in 2020 (DOI 10.1039/D0CE00979B). The other four are computer-made variants with one change each. All were relaxed with MACE, then again with UMA before screening. No published CO2 or H2O adsorption energies were found for Co-Hbic-dia. These novel MOF structures are variants and experimented upon with the hopes of improving MOFs for DAC.
 
-| MOF | Change | Atoms | Volume vs X-ray | Pore opening (Å) | Estimated CO2 (eV) | Estimated H2O (eV) | Estimated CO2 preference* | This work CO2 (eV) | This work H2O (eV) |
-| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Co-Hbic | None (baseline) | 140 | -7% | 3.0 | -0.44 | -0.30 | 120 | -0.372 | -0.235 |
-| Co-Hbic-NH2 | H → NH2 | 156 | -3% | 2.9 | -0.44 | -0.24 | 379 | -0.378 | -0.270 |
-| Co-Hbic-F | H → F | 140 | -10% | 2.3 | -0.44 | -0.33 | 43 | -0.427 | -0.291 |
-| Co-Hbic-CH3 | H → CH3 | 164 | -5% | 1.7 | -0.45 | -0.35 | 19 | -0.369 | -0.313 |
-| Zn-Hbic | Co → Zn | 140 | -10% | 2.4 | -0.40 | -0.41 | 1 | -0.302 | -0.295 |
+| MOF | Change | Atoms | Volume vs X-ray | Pore opening (Å) | Estimated CO2 (eV) | Estimated H2O (eV) | Estimated CO2 preference* | This work CO2 (eV) | This work H2O (eV) | This work CO2 preference |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Co-Hbic | None (baseline) | 140 | -7% | 3.0 | -0.44 | -0.30 | 120 | -0.372 | -0.235 | 210 |
+| Co-Hbic-NH2 | H → NH2 | 156 | -3% | 2.9 | -0.44 | -0.24 | 379 | -0.378 | -0.270 | 67 |
+| Co-Hbic-F | H → F | 140 | -10% | 2.3 | -0.44 | -0.33 | 43 | -0.427 | -0.291 | 194 |
+| Co-Hbic-CH3 | H → CH3 | 164 | -5% | 1.7 | -0.45 | -0.35 | 19 | -0.369 | -0.313 | 9.0 |
+| Zn-Hbic | Co → Zn | 140 | -10% | 2.4 | -0.40 | -0.41 | 1 | -0.302 | -0.295 | 1.4 |
 
-*How strongly the MOF favors CO2 over water at very low pressure. The estimates are heats of adsorption at 298 K from a simpler force-field simulation, not UMA.
+*How strongly the MOF favors CO2 over water at very low pressure, as a ratio (see Conventions). The estimated energies and preferences are from a simpler force-field simulation at 298 K, not UMA. The estimated preference was not computed with the formula in Conventions, so compare its ranking, not its exact values, with this work's.
 
 ### Methods
 All calculations use UMA (`uma-s-1p2p1`, `odac` task) through fairchem's `FAIRChemCalculator`, with BFGS from ASE for every relaxation. The code is in `mof.ipynb`.
@@ -79,6 +112,6 @@ Each row of `results/screen_results.csv` also records how many of the 20 relaxat
 
 ### Limits
 - The MOF is held rigid during screening.
-- Differences under about 0.1 eV are too small to be sure of.
+- Differences under about 0.1 eV are too small to be sure of. For the CO2 preference, that is a factor of about 50.
 - The four variants have not been shown to be possible to make.
 - UMA underestimated binding in all 3 validation MOFs. MACE shrank the cells by 3 to 10%, which may affect the energies.
