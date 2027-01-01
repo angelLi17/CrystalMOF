@@ -110,8 +110,44 @@ Each row of `results/screen_results.csv` also records how many of the 20 relaxat
 - **WOBHEB + H2O (flexible):** the MOF is allowed to move. E_ads is split into E_int (gas–framework interaction) and E_deform (energy to bend the framework), following the fairchem tutorial.
 - **OPAGIX + CO2 (rigid):** single-point energies of the tutorial's structures, with no relaxation.
 
+### Running it
+All results were produced in Google Colab on a **T4 GPU**. The notebook has an "Open in Colab" badge at the top.
+
+**Environment used**
+- Python 3.13, `fairchem-core` 2.27.0, `ase` 3.30.0, `torch` 2.13.0 (installed by `fairchem-core`)
+- UMA model `uma-s-1p2p1` with the `odac` task, loaded with `inference_settings="single_point"` on `cuda`
+
+**Steps**
+1. **GPU:** Runtime → Change runtime type → T4 GPU. The quick-test cell stops with an error if no GPU is found.
+2. **Install:** run the `pip install fairchem-core matplotlib pandas ase` cell.
+3. **Hugging Face login:** UMA is a gated model. Request access to it on Hugging Face, make an access token, then run the login cell (`hf auth login`) and paste the token.
+4. **Load the model:** run the cell that creates `FAIRChemCalculator(predictor, task_name="odac")`.
+5. **Upload the MOFs:** put the `.cif` files from this repo's `mofs/` folder in `/content/mofs` (the `MOF_FOLDER` setting).
+6. **Run the experiment cells** under "Core Experiment Setup and Run", in order:
+   - shared tools and settings (`N_TRIALS = 20`, `MIN_DIST = 2.0`, `FMAX = 0.05`);
+   - the file check, which flags files with several structures, half-present atoms or overlapping atoms;
+   - the quick test on CALF-20-Cl (2 placements per gas, about 1 minute);
+   - the Google Drive cell, which saves everything to `MyDrive/CrystalMOF_results` so a Colab disconnect doesn't lose work;
+   - `main()`, then `analyze()` for the summary table and the CO2-vs-H2O plot.
+
+The cells above "Core Experiment Setup and Run" are practice exercises from the fairchem tutorial. They are not needed for the screen, apart from installing, logging in and loading the model.
+
+**Run time:** the full screen (8 MOFs × 2 gases × 20 placements) took about 110 minutes on the T4. Each MOF and gas took 2–12 minutes, with the 280–296-atom Al-TCPB MOFs the slowest.
+
+**Resuming:** `main()` saves each row to `screen_results.csv` as soon as it finishes and skips rows already there. After a disconnect, rerun the setup cells and `main()`, and it continues where it stopped. Relaxed empty MOFs in `relaxed_mofs/` are also reused.
+
+**Outputs** (copied into `results/` in this repo; the full run folder is on [Google Drive](https://drive.google.com/drive/u/0/folders/1Dq505NH1hnwwoRxdflVHhwIAJh5-BM9c))
+- `screen_results.csv`: one row per MOF and gas
+- `relaxed_mofs/`: empty MOFs after the UMA relaxation
+- `best_structures/`: the lowest-energy placement for each MOF and gas
+- the CO2-vs-H2O scatter plot (`results/download.png`)
+
 ### Limits
 - The MOF is held rigid during screening.
 - Differences under about 0.1 eV are too small to be sure of. For the CO2 preference, that is a factor of about 50.
 - The four variants have not been shown to be possible to make.
 - UMA underestimated binding in all 3 validation MOFs. MACE shrank the cells by 3 to 10%, which may affect the energies.
+- Only one gas molecule is placed per cell, so the results describe very low loading, not a MOF filling up with gas.
+- CO2 and water are never placed together, so the screen does not show them competing for the same site. In humid air, water could block sites that CO2 would use.
+- Adsorption energies are at 0 K with no temperature effects. The CO2 preference leaves out entropy, so it is a rough estimate of how the MOF behaves at room temperature.
+- The candidate structures were relaxed with MACE but screened with UMA, two different models. UMA relaxes the atoms again, but the cell size still comes from MACE.
