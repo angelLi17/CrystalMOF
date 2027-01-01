@@ -1,7 +1,7 @@
 # CrystalMOF
 
 
-predicting adsorption energies of different molecular organic frameworks for direct air capture (DAC) of carbon
+predicting adsorption energies of different metal-organic frameworks (MOFs) for direct air capture (DAC) of carbon
 
 
 [<img alt="Rotating 3D model of Co-Hbic-NH2" src="assets/Co-Hbic-NH2.gif" width=350px>](https://3Dmol.org/viewer.html?url=https://raw.githubusercontent.com/angelLi17/CrystalMOF/main/mofs/Co-Hbic-NH2_relaxed.cif&type=cif&style=stick;sphere:scale~0.25)
@@ -28,7 +28,7 @@ Which small change to a real MOF makes it better at choosing CO2 over water for 
 
 | MOF | Gas | Method | Reference (eV) | Observed (eV) |
 | :--- | :---: | :---: | ---: | ---: |
-| WOBHEB (defective) | H2O | Flexible, BFGS | -0.545 | -0.533 |
+| WOBHEB (defective) | H2O | Flexible, BFGS | -0.542 | -0.533 |
 | OPAGIX (Mg-MOF-74) | CO2 | Rigid, single point | -0.473 | -0.482 |
 
 ##### Validation (3 MOFs)
@@ -43,7 +43,7 @@ Published in 2024 or later, so not in UMA's MOF training data, which was built f
 Experimental heats include temperature effects, so CALF-20-Cl should match less closely.
 
 ##### Candidates (5 MOFs)
-Co-Hbic-dia is a real MOF published in 2020 (DOI 10.1039/D0CE00979B). The other four are computer-made variants with one change each. All were relaxed with MACE, then again with UMA before screening. No published CO2 or H2O adsorption energies were found for Co-Hbic-dia (question: what will it be compared to then the new mof results). These novel MOF structures are variants and experimented upon with the hopes of improving MOFs for DAC.
+Co-Hbic-dia is a real MOF published in 2020 (DOI 10.1039/D0CE00979B). The other four are computer-made variants with one change each. All were relaxed with MACE, then again with UMA before screening. No published CO2 or H2O adsorption energies were found for Co-Hbic-dia. These novel MOF structures are variants and experimented upon with the hopes of improving MOFs for DAC.
 
 | MOF | Change | Atoms | Volume vs X-ray | Pore opening (Å) | Estimated CO2 (eV) | Estimated H2O (eV) | Estimated CO2 preference* | This work CO2 (eV) | This work H2O (eV) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
