@@ -46,18 +46,18 @@ First run of the full screening workflow on a validation MOF. This was a check t
 | CALF-20-Cl | Experimental heat | -0.497 | -0.601 | -0.464 | -0.528 |
 
 ### 12/28 Results (5 mofs + variations)
-| MOF | CO2 (eV) | H2O (eV) | CO2 preference (ratio) |
-| :--- | ---: | ---: | ---: |
-| Co-Hbic (baseline) | -0.372 | -0.235 | 210 |
-| Co-Hbic-F | -0.427 | -0.291 | 194 |
-| Co-Hbic-NH2 | -0.378 | -0.270 | 67 |
-| Co-Hbic-CH3 | -0.369 | -0.313 | 9.0 |
-| Zn-Hbic | -0.302 | -0.295 | 1.4 |
+| MOF | CO2 (eV) | H2O (eV) | CO2 preference, CO2 - H2O (eV) | Preference ratio |
+| :--- | ---: | ---: | ---: | ---: |
+| Co-Hbic (baseline) | -0.372 | -0.235 | -0.137 | 210 |
+| Co-Hbic-F | -0.427 | -0.291 | -0.135 | 194 |
+| Co-Hbic-NH2 | -0.378 | -0.270 | -0.108 | 67 |
+| Co-Hbic-CH3 | -0.369 | -0.313 | -0.056 | 9.0 |
+| Zn-Hbic | -0.302 | -0.295 | -0.008 | 1.4 |
 
-CO2 preference = exp(−(E_CO2 − E_H2O) / kT) at 298 K. Above 1 = favors CO2 over water.
+More negative CO2 preference = favors CO2 over water. Preference ratio = exp(−(E_CO2 − E_H2O) / kT) at 298 K; above 1 = favors CO2.
 
 - No variant improved on Co-Hbic's preference for CO2 over water.
 - Co-Hbic-F bound CO2 most strongly and matched the baseline's preference.
 - Replacing Co with Zn removed almost all of the preference.
-- UMA underestimated binding in all 3 validation MOFs (average error 0.125 eV), but its error in preference was smaller (0.035 eV in E_CO2 − E_H2O, a factor of about 4 in the CO2 preference).
-- Apart from Zn-Hbic, the variants' E_CO2 − E_H2O is within 0.1 eV of the baseline's (a factor of about 50 in the CO2 preference), so that ranking is uncertain.
+- UMA underestimated binding in all 3 validation MOFs (average error 0.125 eV), but its error in CO2 preference was smaller (0.035 eV, a factor of about 4 in the preference ratio).
+- Apart from Zn-Hbic, the variants' CO2 preference is within 0.1 eV of the baseline's (a factor of about 50 in the preference ratio), so that ranking is uncertain.

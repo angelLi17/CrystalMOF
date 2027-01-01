@@ -20,11 +20,16 @@ Which small change to a real MOF makes it better at choosing CO2 over water for 
 ### Conventions
 - Energies are in eV. More negative means stronger binding. 1 eV = 96.485 kJ/mol.
 - calculated with UMA (`uma-s-1p2p1`, `odac` task).
-- **CO2 preference** is a ratio: how many times more the MOF favors CO2 than water at very low pressure, estimated from the two adsorption energies at 298 K:
+- **CO2 preference** is the difference between the two adsorption energies:
 
-  CO2 preference = exp(−(E_CO2 − E_H2O) / kT), with kT = 0.0257 eV
+  CO2 preference = E_CO2 − E_H2O (eV)
 
-  Above 1 means the MOF favors CO2, below 1 means it favors water, and 1 means no preference. Because the ratio grows exponentially, every 0.1 eV difference in E_CO2 − E_H2O changes it by a factor of about 50. It uses energies only and leaves out temperature effects such as entropy.
+  Negative means the MOF binds CO2 more strongly than water (favors CO2), positive means it favors water. This is the main measure, because it is what was calculated and the uncertainties (about 0.1 eV) are in the same units.
+- **Preference ratio** restates the same number as how many times more the MOF favors CO2 than water at very low pressure, at 298 K:
+
+  Preference ratio = exp(−(E_CO2 − E_H2O) / kT), with kT = 0.0257 eV
+
+  Above 1 favors CO2, below 1 favors water. It is easier to read but less reliable: because it grows exponentially, every 0.1 eV in the CO2 preference changes it by a factor of about 50, and it leaves out temperature effects such as entropy. It ranks MOFs the same way as the CO2 preference.
 
 ### Dataset
 
@@ -60,33 +65,33 @@ Experimental heats include temperature effects, so CALF-20-Cl should match less 
 
 **Validation analysis**
 
-| MOF | CO2 error (eV) | H2O error (eV) | Reference CO2 preference | This work CO2 preference |
-| :--- | ---: | ---: | ---: | ---: |
-| Al-TCPB(OH) | 0.207 | 0.209 | 0.025 | 0.027 |
-| Al-TCPB(NH2) | 0.083 | 0.146 | 2.0 | 24 |
-| CALF-20-Cl | 0.033 | 0.073 | 0.017 | 0.081 |
+| MOF | CO2 error (eV) | H2O error (eV) | Reference CO2 preference (eV) | This work CO2 preference (eV) | Reference ratio | This work ratio |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Al-TCPB(OH) | 0.207 | 0.209 | 0.095 | 0.093 | 0.025 | 0.027 |
+| Al-TCPB(NH2) | 0.083 | 0.146 | -0.018 | -0.081 | 2.0 | 24 |
+| CALF-20-Cl | 0.033 | 0.073 | 0.104 | 0.065 | 0.017 | 0.081 |
 
 Error = this work minus reference.
 
 - UMA binds both gases more weakly than the reference in all 3 MOFs. The average error is 0.125 eV.
-- Within each MOF the CO2 and H2O errors point the same way, so they mostly cancel in the preference. The average error in E_CO2 − E_H2O is 0.035 eV, which is a factor of about 4 in the CO2 preference.
+- Within each MOF the CO2 and H2O errors point the same way, so they mostly cancel in the preference. The average error in the CO2 preference is 0.035 eV (a factor of about 4 in the preference ratio).
 - UMA picks the right favored gas in all 3 MOFs: water for Al-TCPB(OH) and CALF-20-Cl, CO2 for Al-TCPB(NH2).
-- Al-TCPB(OH) has the largest energy errors (about 0.21 eV) but an almost exact preference.
-- Al-TCPB(NH2) has the largest preference error. UMA overstates its CO2 preference about 12 times.
+- Al-TCPB(OH) has the largest energy errors (about 0.21 eV) but an almost exact CO2 preference (0.093 vs 0.095 eV).
+- Al-TCPB(NH2) has the largest CO2 preference error, 0.063 eV toward CO2. In the ratio, UMA overstates its preference for CO2 about 12 times.
 - So UMA is more reliable for comparing CO2 preference between MOFs than for absolute adsorption energies. That is the comparison the candidate screen depends on.
 
 ##### Candidates (5 MOFs)
 Co-Hbic-dia is a real MOF published in 2020 (DOI 10.1039/D0CE00979B). The other four are computer-made variants with one change each. All were relaxed with MACE, then again with UMA before screening. No published CO2 or H2O adsorption energies were found for Co-Hbic-dia. These novel MOF structures are variants and experimented upon with the hopes of improving MOFs for DAC.
 
-| MOF | Change | Atoms | Volume vs X-ray | Pore opening (Å) | Estimated CO2 (eV) | Estimated H2O (eV) | Estimated CO2 preference* | This work CO2 (eV) | This work H2O (eV) | This work CO2 preference |
-| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Co-Hbic | None (baseline) | 140 | -7% | 3.0 | -0.44 | -0.30 | 120 | -0.372 | -0.235 | 210 |
-| Co-Hbic-NH2 | H → NH2 | 156 | -3% | 2.9 | -0.44 | -0.24 | 379 | -0.378 | -0.270 | 67 |
-| Co-Hbic-F | H → F | 140 | -10% | 2.3 | -0.44 | -0.33 | 43 | -0.427 | -0.291 | 194 |
-| Co-Hbic-CH3 | H → CH3 | 164 | -5% | 1.7 | -0.45 | -0.35 | 19 | -0.369 | -0.313 | 9.0 |
-| Zn-Hbic | Co → Zn | 140 | -10% | 2.4 | -0.40 | -0.41 | 1 | -0.302 | -0.295 | 1.4 |
+| MOF | Change | Atoms | Volume vs X-ray | Pore opening (Å) | Estimated CO2 (eV) | Estimated H2O (eV) | Estimated preference ratio* | This work CO2 (eV) | This work H2O (eV) | This work CO2 preference (eV) | This work preference ratio |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Co-Hbic | None (baseline) | 140 | -7% | 3.0 | -0.44 | -0.30 | 120 | -0.372 | -0.235 | -0.137 | 210 |
+| Co-Hbic-NH2 | H → NH2 | 156 | -3% | 2.9 | -0.44 | -0.24 | 379 | -0.378 | -0.270 | -0.108 | 67 |
+| Co-Hbic-F | H → F | 140 | -10% | 2.3 | -0.44 | -0.33 | 43 | -0.427 | -0.291 | -0.135 | 194 |
+| Co-Hbic-CH3 | H → CH3 | 164 | -5% | 1.7 | -0.45 | -0.35 | 19 | -0.369 | -0.313 | -0.056 | 9.0 |
+| Zn-Hbic | Co → Zn | 140 | -10% | 2.4 | -0.40 | -0.41 | 1 | -0.302 | -0.295 | -0.008 | 1.4 |
 
-*How strongly the MOF favors CO2 over water at very low pressure, as a ratio (see Conventions). The estimated energies and preferences are from a simpler force-field simulation at 298 K, not UMA. The estimated preference was not computed with the formula in Conventions, so compare its ranking, not its exact values, with this work's.
+*How many times more the MOF favors CO2 over water at very low pressure. The estimated energies and ratios are from a simpler force-field simulation at 298 K, not UMA. The estimated ratio was not computed with the formula in Conventions, so compare its ranking, not its exact values, with this work's.
 
 **Note on Co-Hbic-F:** in every candidate, each metal is bonded to 2 N and 2 O at about 2.0 Å, with a fifth O farther away (2.24 Å in the baseline, 2.27–2.29 Å in the NH2 and CH3 variants). In Co-Hbic-F the relaxation pulled that O in to 2.16 Å, close enough to count as a fifth bond. Its metal site therefore differs from the baseline in shape as well as in the fluorine, and either could cause its stronger CO2 binding.
 
@@ -146,11 +151,11 @@ The cells above "Core Experiment Setup and Run" are practice exercises from the 
 
 ### Limits
 - The MOF is held rigid during screening.
-- Differences under about 0.1 eV are too small to be sure of. For the CO2 preference, that is a factor of about 50.
+- Differences under about 0.1 eV, including in the CO2 preference, are too small to be sure of. In the preference ratio, that is a factor of about 50.
 - The four variants have not been shown to be possible to make.
 - UMA underestimated binding in all 3 validation MOFs. MACE shrank the cells by 3 to 10%, which may affect the energies.
 - Only one gas molecule is placed per cell, so the results describe very low loading, not a MOF filling up with gas.
 - CO2 and water are never placed together, so the screen does not show them competing for the same site. In humid air, water could block sites that CO2 would use.
-- Adsorption energies are at 0 K with no temperature effects. The CO2 preference leaves out entropy, so it is a rough estimate of how the MOF behaves at room temperature.
+- Adsorption energies are at 0 K with no temperature effects. The preference ratio leaves out entropy, so it is a rough estimate of how the MOF behaves at room temperature.
 - In Co-Hbic-F each Co gained a fifth bond (an O at 2.16 Å) during relaxation, so its results cannot be credited to the fluorine alone.
 - The candidate structures were relaxed with MACE but screened with UMA, two different models. UMA relaxes the atoms again, but the cell size still comes from MACE.
